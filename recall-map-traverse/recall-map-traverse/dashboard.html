@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Map for Traverse</title>
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header><div class="bar">
+<p class="mark">Recall Map</p><span class="sub2">your Traverse cards</span>
+<span class="save" id="status">Loading…</span>
+</div></header>
+<main>
+<section class="panel cover" id="coverage"></section>
+<div id="content">
+<div class="stats" id="statGrid"></div>
+
+<section class="block">
+<h2>Memory map</h2>
+<p class="sub">Every planet is one side of a card, coloured by level group. Distance from the centre is the card’s current interval in Traverse, so well-learned cards orbit further out, and cards past 90 days gain rings. The ring around each planet fills with the estimated chance you’d recall it right now, and the centre shows how many are due.</p>
+<div class="row" style="margin-bottom:12px;justify-content:space-between">
+<div class="seg" id="styleSeg" role="group" aria-label="Map style"><button data-sty="planets" aria-pressed="true">Planets</button><button data-sty="neon" aria-pressed="false">Neon</button><button data-sty="blueprint" aria-pressed="false">Blueprint</button><button data-sty="riso" aria-pressed="false">Riso print</button></div>
+<div class="row"><button id="spinBtn">Pause rotation</button><button id="resetBtn">Reset view</button></div>
+</div>
+<div class="cwrap" data-style="planets"><canvas id="map" aria-label="Orbit map of all your Traverse cards"></canvas><div class="tip" id="mapTip" hidden></div><div class="maplegend"></div></div>
+<p class="optline">Drag to rotate, scroll or pinch to zoom, hover a planet for details.</p>
+</section>
+
+<section class="block">
+<h2>Forgetting curves</h2>
+<p class="sub">Recall is modelled with an exponential (Ebbinghaus) curve, R = 0.9<sup>t/S</sup>, where stability S grows with each successful review and drops after a lapse. The model’s 15 parameters are fitted to your full Traverse review history by gradient descent.</p>
+<div class="panel" style="margin-bottom:20px">
+<div class="formgrid">
+<div><label for="target">Review when recall drops to: <span id="targetOut"></span></label><input type="range" id="target" min="0.75" max="0.97" step="0.01" value="0.9"></div>
+<div style="display:flex;align-items:flex-end"><button class="primary" id="fitBtn" style="width:100%">Recalibrate on my reviews</button></div>
+</div>
+<p class="optline" id="optLine"></p>
+</div>
+<div class="panel">
+<h3>Your average card, with spaced reviews</h3>
+<p class="optline" style="margin:0 0 8px" id="curveNote"></p>
+<div class="cwrap"><canvas class="ch" id="curve" style="height:320px" aria-label="Average forgetting curve with spaced reviews"></canvas><div class="tip" id="curveTip" hidden></div></div>
+<div class="legend" style="margin-top:8px"><span><span class="dot" style="background:var(--accent)"></span>With reviews when recall reaches the target</span><span><span class="dot" style="background:var(--lo)"></span>Single exposure, no reviews</span></div>
+</div>
+<div class="charts">
+<div class="panel"><h3>Your recall vs time since last review</h3><div class="cwrap"><canvas class="ch" id="obsCh" aria-label="Observed recall by days since previous review"></canvas><div class="tip" id="obsTip" hidden></div></div><p class="optline" id="obsNote"></p></div>
+<div class="panel"><h3>Calibration</h3><div class="cwrap"><canvas class="ch" id="calCh" aria-label="Predicted versus actual recall"></canvas><div class="tip" id="calTip" hidden></div></div><p class="optline">Dots on the diagonal mean the fitted model’s predictions match what actually happened.</p></div>
+<div class="panel"><h3>Gradient descent</h3><div class="cwrap"><canvas class="ch" id="lossCh" aria-label="Loss per gradient descent iteration"></canvas><div class="tip" id="lossTip" hidden></div></div></div>
+</div>
+</section>
+
+<section class="block">
+<div class="row"><button id="exportBtn">Export my data (JSON)</button><button class="danger" id="clearBtn">Delete synced data</button></div>
+<p class="optline" id="dataMsg"></p>
+</section>
+</div>
+</main>
+<script src="dashboard.js"></script>
+</body>
+</html>

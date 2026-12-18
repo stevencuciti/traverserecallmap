@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Recall Map for Traverse",
+  "version": "2.0.0",
+  "description": "Visualise all your Traverse flashcards as an orbit map, with forgetting curves fitted to your own review history. Data stays on your computer.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Recall Map",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://traverse.link/*",
+        "https://*.traverse.link/*"
+      ],
+      "js": [
+        "sync.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
